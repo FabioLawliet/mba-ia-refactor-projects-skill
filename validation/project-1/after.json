@@ -1,0 +1,1100 @@
+[
+  {
+    "name": "index",
+    "status": 200,
+    "body": {
+      "endpoints": {
+        "health": "/health",
+        "login": "/login",
+        "pedidos": "/pedidos",
+        "produtos": "/produtos",
+        "relatorios": "/relatorios/vendas",
+        "usuarios": "/usuarios"
+      },
+      "mensagem": "Bem-vindo à API da Loja",
+      "versao": "1.0.0"
+    }
+  },
+  {
+    "name": "health",
+    "status": 200,
+    "body": {
+      "counts": {
+        "pedidos": 0,
+        "produtos": 10,
+        "usuarios": 3
+      },
+      "database": "connected",
+      "status": "ok",
+      "versao": "1.0.0"
+    }
+  },
+  {
+    "name": "listar produtos",
+    "status": 200,
+    "body": {
+      "dados": [
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Notebook potente para jogos",
+          "estoque": 10,
+          "id": 1,
+          "nome": "Notebook Gamer",
+          "preco": 5999.99
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Mouse sem fio ergonômico",
+          "estoque": 50,
+          "id": 2,
+          "nome": "Mouse Wireless",
+          "preco": 89.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Teclado mecânico RGB",
+          "estoque": 30,
+          "id": 3,
+          "nome": "Teclado Mecânico",
+          "preco": 299.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Monitor 27 polegadas 144hz",
+          "estoque": 15,
+          "id": 4,
+          "nome": "Monitor 27''",
+          "preco": 1899.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Headset com microfone",
+          "estoque": 25,
+          "id": 5,
+          "nome": "Headset Gamer",
+          "preco": 199.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "moveis",
+          "criado_em": "<timestamp>",
+          "descricao": "Cadeira ergonômica",
+          "estoque": 8,
+          "id": 6,
+          "nome": "Cadeira Gamer",
+          "preco": 1299.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Webcam 1080p",
+          "estoque": 20,
+          "id": 7,
+          "nome": "Webcam HD",
+          "preco": 249.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Hub USB 3.0 7 portas",
+          "estoque": 40,
+          "id": 8,
+          "nome": "Hub USB",
+          "preco": 79.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "SSD NVMe 1TB",
+          "estoque": 35,
+          "id": 9,
+          "nome": "SSD 1TB",
+          "preco": 449.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "vestuario",
+          "criado_em": "<timestamp>",
+          "descricao": "Camiseta estampa código",
+          "estoque": 100,
+          "id": 10,
+          "nome": "Camiseta Dev",
+          "preco": 59.9
+        }
+      ],
+      "sucesso": true
+    }
+  },
+  {
+    "name": "buscar produto",
+    "status": 200,
+    "body": {
+      "dados": {
+        "ativo": 1,
+        "categoria": "informatica",
+        "criado_em": "<timestamp>",
+        "descricao": "Notebook potente para jogos",
+        "estoque": 10,
+        "id": 1,
+        "nome": "Notebook Gamer",
+        "preco": 5999.99
+      },
+      "sucesso": true
+    }
+  },
+  {
+    "name": "produto inexistente",
+    "status": 404,
+    "body": {
+      "erro": "Produto não encontrado",
+      "sucesso": false
+    }
+  },
+  {
+    "name": "busca por termo",
+    "status": 200,
+    "body": {
+      "dados": [
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Notebook potente para jogos",
+          "estoque": 10,
+          "id": 1,
+          "nome": "Notebook Gamer",
+          "preco": 5999.99
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Headset com microfone",
+          "estoque": 25,
+          "id": 5,
+          "nome": "Headset Gamer",
+          "preco": 199.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "moveis",
+          "criado_em": "<timestamp>",
+          "descricao": "Cadeira ergonômica",
+          "estoque": 8,
+          "id": 6,
+          "nome": "Cadeira Gamer",
+          "preco": 1299.9
+        }
+      ],
+      "sucesso": true,
+      "total": 3
+    }
+  },
+  {
+    "name": "busca com filtros",
+    "status": 200,
+    "body": {
+      "dados": [
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Teclado mecânico RGB",
+          "estoque": 30,
+          "id": 3,
+          "nome": "Teclado Mecânico",
+          "preco": 299.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Headset com microfone",
+          "estoque": 25,
+          "id": 5,
+          "nome": "Headset Gamer",
+          "preco": 199.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Webcam 1080p",
+          "estoque": 20,
+          "id": 7,
+          "nome": "Webcam HD",
+          "preco": 249.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "SSD NVMe 1TB",
+          "estoque": 35,
+          "id": 9,
+          "nome": "SSD 1TB",
+          "preco": 449.9
+        }
+      ],
+      "sucesso": true,
+      "total": 4
+    }
+  },
+  {
+    "name": "busca com aspas simples (SQL Injection)",
+    "status": 200,
+    "body": {
+      "dados": [],
+      "sucesso": true,
+      "total": 0
+    }
+  },
+  {
+    "name": "busca com preco invalido",
+    "status": 400,
+    "body": {
+      "erro": "preco_min inválido"
+    }
+  },
+  {
+    "name": "criar produto",
+    "status": 201,
+    "body": {
+      "dados": {
+        "id": 11
+      },
+      "mensagem": "Produto criado",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "busca com preco maximo zero",
+    "status": 200,
+    "body": {
+      "dados": [
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Notebook potente para jogos",
+          "estoque": 10,
+          "id": 1,
+          "nome": "Notebook Gamer",
+          "preco": 5999.99
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Mouse sem fio ergonômico",
+          "estoque": 50,
+          "id": 2,
+          "nome": "Mouse Wireless",
+          "preco": 89.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Teclado mecânico RGB",
+          "estoque": 30,
+          "id": 3,
+          "nome": "Teclado Mecânico",
+          "preco": 299.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Monitor 27 polegadas 144hz",
+          "estoque": 15,
+          "id": 4,
+          "nome": "Monitor 27''",
+          "preco": 1899.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Headset com microfone",
+          "estoque": 25,
+          "id": 5,
+          "nome": "Headset Gamer",
+          "preco": 199.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "moveis",
+          "criado_em": "<timestamp>",
+          "descricao": "Cadeira ergonômica",
+          "estoque": 8,
+          "id": 6,
+          "nome": "Cadeira Gamer",
+          "preco": 1299.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Webcam 1080p",
+          "estoque": 20,
+          "id": 7,
+          "nome": "Webcam HD",
+          "preco": 249.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "Hub USB 3.0 7 portas",
+          "estoque": 40,
+          "id": 8,
+          "nome": "Hub USB",
+          "preco": 79.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "informatica",
+          "criado_em": "<timestamp>",
+          "descricao": "SSD NVMe 1TB",
+          "estoque": 35,
+          "id": 9,
+          "nome": "SSD 1TB",
+          "preco": 449.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "vestuario",
+          "criado_em": "<timestamp>",
+          "descricao": "Camiseta estampa código",
+          "estoque": 100,
+          "id": 10,
+          "nome": "Camiseta Dev",
+          "preco": 59.9
+        },
+        {
+          "ativo": 1,
+          "categoria": "livros",
+          "criado_em": "<timestamp>",
+          "descricao": "",
+          "estoque": 5,
+          "id": 11,
+          "nome": "Livro DDD",
+          "preco": 120.5
+        }
+      ],
+      "sucesso": true,
+      "total": 11
+    }
+  },
+  {
+    "name": "produto com preco gigante",
+    "status": 201,
+    "body": {
+      "dados": {
+        "id": 12
+      },
+      "mensagem": "Produto criado",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "criar produto com aspas no nome",
+    "status": 201,
+    "body": {
+      "dados": {
+        "id": 13
+      },
+      "mensagem": "Produto criado",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "criar produto sem nome",
+    "status": 400,
+    "body": {
+      "erro": "Nome é obrigatório"
+    }
+  },
+  {
+    "name": "criar produto sem preco",
+    "status": 400,
+    "body": {
+      "erro": "Preço é obrigatório"
+    }
+  },
+  {
+    "name": "criar produto sem estoque",
+    "status": 400,
+    "body": {
+      "erro": "Estoque é obrigatório"
+    }
+  },
+  {
+    "name": "criar produto preco negativo",
+    "status": 400,
+    "body": {
+      "erro": "Preço não pode ser negativo"
+    }
+  },
+  {
+    "name": "criar produto estoque negativo",
+    "status": 400,
+    "body": {
+      "erro": "Estoque não pode ser negativo"
+    }
+  },
+  {
+    "name": "criar produto nome curto",
+    "status": 400,
+    "body": {
+      "erro": "Nome muito curto"
+    }
+  },
+  {
+    "name": "criar produto categoria invalida",
+    "status": 400,
+    "body": {
+      "erro": "Categoria inválida. Válidas: ['informatica', 'moveis', 'vestuario', 'geral', 'eletronicos', 'livros']"
+    }
+  },
+  {
+    "name": "criar produto corpo vazio",
+    "status": 400,
+    "body": {
+      "erro": "Dados inválidos"
+    }
+  },
+  {
+    "name": "criar produto JSON malformado",
+    "status": 400,
+    "body": {
+      "erro": "O corpo da requisição deve ser um JSON válido"
+    }
+  },
+  {
+    "name": "criar produto preco texto",
+    "status": 400,
+    "body": {
+      "erro": "Preço inválido"
+    }
+  },
+  {
+    "name": "atualizar produto",
+    "status": 200,
+    "body": {
+      "mensagem": "Produto atualizado",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "conferir produto atualizado",
+    "status": 200,
+    "body": {
+      "dados": {
+        "ativo": 1,
+        "categoria": "informatica",
+        "criado_em": "<timestamp>",
+        "descricao": "Novo",
+        "estoque": 45,
+        "id": 2,
+        "nome": "Mouse Pro",
+        "preco": 99.9
+      },
+      "sucesso": true
+    }
+  },
+  {
+    "name": "atualizar produto inexistente",
+    "status": 404,
+    "body": {
+      "erro": "Produto não encontrado"
+    }
+  },
+  {
+    "name": "deletar produto",
+    "status": 200,
+    "body": {
+      "mensagem": "Produto deletado",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "deletar produto inexistente",
+    "status": 404,
+    "body": {
+      "erro": "Produto não encontrado"
+    }
+  },
+  {
+    "name": "listar usuarios",
+    "status": 200,
+    "body": {
+      "dados": [
+        {
+          "criado_em": "<timestamp>",
+          "email": "admin@loja.com",
+          "id": 1,
+          "nome": "Admin",
+          "tipo": "admin"
+        },
+        {
+          "criado_em": "<timestamp>",
+          "email": "joao@email.com",
+          "id": 2,
+          "nome": "João Silva",
+          "tipo": "cliente"
+        },
+        {
+          "criado_em": "<timestamp>",
+          "email": "maria@email.com",
+          "id": 3,
+          "nome": "Maria Santos",
+          "tipo": "cliente"
+        }
+      ],
+      "sucesso": true
+    }
+  },
+  {
+    "name": "buscar usuario",
+    "status": 200,
+    "body": {
+      "dados": {
+        "criado_em": "<timestamp>",
+        "email": "admin@loja.com",
+        "id": 1,
+        "nome": "Admin",
+        "tipo": "admin"
+      },
+      "sucesso": true
+    }
+  },
+  {
+    "name": "usuario inexistente",
+    "status": 404,
+    "body": {
+      "erro": "Usuário não encontrado"
+    }
+  },
+  {
+    "name": "criar usuario",
+    "status": 201,
+    "body": {
+      "dados": {
+        "id": 4
+      },
+      "sucesso": true
+    }
+  },
+  {
+    "name": "criar usuario incompleto",
+    "status": 400,
+    "body": {
+      "erro": "Nome, email e senha são obrigatórios"
+    }
+  },
+  {
+    "name": "criar usuario com email repetido",
+    "status": 409,
+    "body": {
+      "erro": "Email já cadastrado"
+    }
+  },
+  {
+    "name": "login usuario do seed",
+    "status": 200,
+    "body": {
+      "dados": {
+        "email": "admin@loja.com",
+        "id": 1,
+        "nome": "Admin",
+        "tipo": "admin"
+      },
+      "mensagem": "Login OK",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "login usuario novo",
+    "status": 200,
+    "body": {
+      "dados": {
+        "email": "ana@email.com",
+        "id": 4,
+        "nome": "Ana",
+        "tipo": "cliente"
+      },
+      "mensagem": "Login OK",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "login senha errada",
+    "status": 401,
+    "body": {
+      "erro": "Email ou senha inválidos",
+      "sucesso": false
+    }
+  },
+  {
+    "name": "login SQL Injection",
+    "status": 401,
+    "body": {
+      "erro": "Email ou senha inválidos",
+      "sucesso": false
+    }
+  },
+  {
+    "name": "login incompleto",
+    "status": 400,
+    "body": {
+      "erro": "Email e senha são obrigatórios"
+    }
+  },
+  {
+    "name": "criar pedido",
+    "status": 201,
+    "body": {
+      "dados": {
+        "pedido_id": 1,
+        "total": 12299.88
+      },
+      "mensagem": "Pedido criado com sucesso",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "criar segundo pedido",
+    "status": 201,
+    "body": {
+      "dados": {
+        "pedido_id": 2,
+        "total": 199.9
+      },
+      "mensagem": "Pedido criado com sucesso",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "estoque baixado",
+    "status": 200,
+    "body": {
+      "dados": {
+        "ativo": 1,
+        "categoria": "informatica",
+        "criado_em": "<timestamp>",
+        "descricao": "Notebook potente para jogos",
+        "estoque": 8,
+        "id": 1,
+        "nome": "Notebook Gamer",
+        "preco": 5999.99
+      },
+      "sucesso": true
+    }
+  },
+  {
+    "name": "pedido com ids em texto",
+    "status": 201,
+    "body": {
+      "dados": {
+        "pedido_id": 3,
+        "total": 79.9
+      },
+      "mensagem": "Pedido criado com sucesso",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "pedido estoque insuficiente",
+    "status": 400,
+    "body": {
+      "erro": "Estoque insuficiente para Notebook Gamer",
+      "sucesso": false
+    }
+  },
+  {
+    "name": "pedido produto inexistente",
+    "status": 400,
+    "body": {
+      "erro": "Produto 999 não encontrado",
+      "sucesso": false
+    }
+  },
+  {
+    "name": "pedido sem itens",
+    "status": 400,
+    "body": {
+      "erro": "Pedido deve ter pelo menos 1 item"
+    }
+  },
+  {
+    "name": "pedido sem usuario",
+    "status": 400,
+    "body": {
+      "erro": "Usuario ID é obrigatório"
+    }
+  },
+  {
+    "name": "listar pedidos",
+    "status": 200,
+    "body": {
+      "dados": [
+        {
+          "criado_em": "<timestamp>",
+          "id": 1,
+          "itens": [
+            {
+              "preco_unitario": 5999.99,
+              "produto_id": 1,
+              "produto_nome": "Notebook Gamer",
+              "quantidade": 2
+            },
+            {
+              "preco_unitario": 299.9,
+              "produto_id": 3,
+              "produto_nome": "Teclado Mecânico",
+              "quantidade": 1
+            }
+          ],
+          "status": "pendente",
+          "total": 12299.88,
+          "usuario_id": 2
+        },
+        {
+          "criado_em": "<timestamp>",
+          "id": 2,
+          "itens": [
+            {
+              "preco_unitario": 199.9,
+              "produto_id": 5,
+              "produto_nome": "Headset Gamer",
+              "quantidade": 1
+            }
+          ],
+          "status": "pendente",
+          "total": 199.9,
+          "usuario_id": 3
+        },
+        {
+          "criado_em": "<timestamp>",
+          "id": 3,
+          "itens": [
+            {
+              "preco_unitario": 79.9,
+              "produto_id": 8,
+              "produto_nome": "Hub USB",
+              "quantidade": 1
+            }
+          ],
+          "status": "pendente",
+          "total": 79.9,
+          "usuario_id": 2
+        }
+      ],
+      "sucesso": true
+    }
+  },
+  {
+    "name": "pedidos do usuario",
+    "status": 200,
+    "body": {
+      "dados": [
+        {
+          "criado_em": "<timestamp>",
+          "id": 1,
+          "itens": [
+            {
+              "preco_unitario": 5999.99,
+              "produto_id": 1,
+              "produto_nome": "Notebook Gamer",
+              "quantidade": 2
+            },
+            {
+              "preco_unitario": 299.9,
+              "produto_id": 3,
+              "produto_nome": "Teclado Mecânico",
+              "quantidade": 1
+            }
+          ],
+          "status": "pendente",
+          "total": 12299.88,
+          "usuario_id": 2
+        },
+        {
+          "criado_em": "<timestamp>",
+          "id": 3,
+          "itens": [
+            {
+              "preco_unitario": 79.9,
+              "produto_id": 8,
+              "produto_nome": "Hub USB",
+              "quantidade": 1
+            }
+          ],
+          "status": "pendente",
+          "total": 79.9,
+          "usuario_id": 2
+        }
+      ],
+      "sucesso": true
+    }
+  },
+  {
+    "name": "pedidos de usuario sem pedidos",
+    "status": 200,
+    "body": {
+      "dados": [],
+      "sucesso": true
+    }
+  },
+  {
+    "name": "aprovar pedido",
+    "status": 200,
+    "body": {
+      "mensagem": "Status atualizado",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "status invalido",
+    "status": 400,
+    "body": {
+      "erro": "Status inválido"
+    }
+  },
+  {
+    "name": "relatorio de vendas",
+    "status": 200,
+    "body": {
+      "dados": {
+        "desconto_aplicavel": 1257.97,
+        "faturamento_bruto": 12579.68,
+        "faturamento_liquido": 11321.71,
+        "pedidos_aprovados": 1,
+        "pedidos_cancelados": 0,
+        "pedidos_pendentes": 2,
+        "ticket_medio": 4193.23,
+        "total_pedidos": 3
+      },
+      "sucesso": true
+    }
+  },
+  {
+    "name": "pedido quantidade negativa",
+    "status": 400,
+    "body": {
+      "erro": "Quantidade deve ser um inteiro maior que zero"
+    }
+  },
+  {
+    "name": "pedido mesmo produto repetido acima do estoque",
+    "status": 400,
+    "body": {
+      "erro": "Estoque insuficiente para Cadeira Gamer",
+      "sucesso": false
+    }
+  },
+  {
+    "name": "pedido usuario inexistente",
+    "status": 400,
+    "body": {
+      "erro": "Usuário não encontrado",
+      "sucesso": false
+    }
+  },
+  {
+    "name": "status de pedido inexistente",
+    "status": 404,
+    "body": {
+      "erro": "Pedido não encontrado"
+    }
+  },
+  {
+    "name": "rota inexistente",
+    "status": 404,
+    "body": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n"
+  },
+  {
+    "name": "produto com id gigante",
+    "status": 404,
+    "body": {
+      "erro": "Produto não encontrado",
+      "sucesso": false
+    }
+  },
+  {
+    "name": "atualizar produto com id gigante",
+    "status": 404,
+    "body": {
+      "erro": "Produto não encontrado"
+    }
+  },
+  {
+    "name": "deletar produto com id gigante",
+    "status": 404,
+    "body": {
+      "erro": "Produto não encontrado"
+    }
+  },
+  {
+    "name": "usuario com id gigante",
+    "status": 404,
+    "body": {
+      "erro": "Usuário não encontrado"
+    }
+  },
+  {
+    "name": "pedidos de usuario com id gigante",
+    "status": 200,
+    "body": {
+      "dados": [],
+      "sucesso": true
+    }
+  },
+  {
+    "name": "status de pedido com id gigante",
+    "status": 404,
+    "body": {
+      "erro": "Pedido não encontrado"
+    }
+  },
+  {
+    "name": "pedido com produto gigante",
+    "status": 400,
+    "body": {
+      "erro": "Item sem produto_id válido"
+    }
+  },
+  {
+    "name": "pedido com quantidade gigante",
+    "status": 400,
+    "body": {
+      "erro": "Quantidade deve ser um inteiro maior que zero"
+    }
+  },
+  {
+    "name": "produto com estoque gigante",
+    "status": 400,
+    "body": {
+      "erro": "Estoque inválido"
+    }
+  },
+  {
+    "name": "produto com estoque decimal",
+    "status": 400,
+    "body": {
+      "erro": "Estoque inválido"
+    }
+  },
+  {
+    "name": "atualizar produto com nome vazio",
+    "status": 400,
+    "body": {
+      "erro": "Nome muito curto"
+    }
+  },
+  {
+    "name": "atualizar produto com categoria invalida",
+    "status": 400,
+    "body": {
+      "erro": "Categoria inválida. Válidas: ['informatica', 'moveis', 'vestuario', 'geral', 'eletronicos', 'livros']"
+    }
+  },
+  {
+    "name": "cadastros simultaneos com o mesmo email",
+    "status": "201x1 409x19",
+    "body": null
+  },
+  {
+    "name": "admin query sem token",
+    "status": 403,
+    "body": {
+      "erro": "Acesso negado"
+    }
+  },
+  {
+    "name": "admin query com token",
+    "status": 200,
+    "body": {
+      "dados": [
+        {
+          "id": 1,
+          "nome": "Notebook Gamer"
+        },
+        {
+          "id": 2,
+          "nome": "Mouse Pro"
+        }
+      ],
+      "sucesso": true
+    }
+  },
+  {
+    "name": "admin query vazia",
+    "status": 400,
+    "body": {
+      "erro": "Query não informada"
+    }
+  },
+  {
+    "name": "admin query de escrita",
+    "status": 400,
+    "body": {
+      "erro": "Somente consultas SELECT são permitidas"
+    }
+  },
+  {
+    "name": "reset sem token",
+    "status": 403,
+    "body": {
+      "erro": "Acesso negado"
+    }
+  },
+  {
+    "name": "reset com token",
+    "status": 200,
+    "body": {
+      "mensagem": "Banco de dados resetado",
+      "sucesso": true
+    }
+  },
+  {
+    "name": "produtos apos reset",
+    "status": 200,
+    "body": {
+      "dados": [],
+      "sucesso": true
+    }
+  },
+  {
+    "name": "relatorio apos reset",
+    "status": 200,
+    "body": {
+      "dados": {
+        "desconto_aplicavel": 0,
+        "faturamento_bruto": 0,
+        "faturamento_liquido": 0,
+        "pedidos_aprovados": 0,
+        "pedidos_cancelados": 0,
+        "pedidos_pendentes": 0,
+        "ticket_medio": 0,
+        "total_pedidos": 0
+      },
+      "sucesso": true
+    }
+  }
+]

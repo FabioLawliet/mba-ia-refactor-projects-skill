@@ -1,0 +1,81 @@
+IGUAL        GET    /  [index]  200
+INTENCIONAL  GET    /health  [health]  200 -> 200  (secret_key, db_path, debug e ambiente não são mais expostos)
+IGUAL        GET    /produtos  [listar produtos]  200
+IGUAL        GET    /produtos/1  [buscar produto]  200
+IGUAL        GET    /produtos/999  [produto inexistente]  404
+IGUAL        GET    /produtos/busca?q=gamer  [busca por termo]  200
+IGUAL        GET    /produtos/busca?categoria=informatica&preco_min=100&preco_max=500  [busca com filtros]  200
+INTENCIONAL  GET    /produtos/busca?q=%27%20OR%20%271%27%3D%271  [busca com aspas simples (SQL Injection)]  200 -> 200  (SQL Injection corrigido: o termo é tratado como texto)
+INTENCIONAL  GET    /produtos/busca?preco_min=abc  [busca com preco invalido]  500 -> 400  (entrada inválida deixa de gerar 500)
+IGUAL        POST   /produtos  [criar produto]  201
+IGUAL        GET    /produtos/busca?preco_max=0  [busca com preco maximo zero]  200
+IGUAL        POST   /produtos  [produto com preco gigante]  201
+INTENCIONAL  POST   /produtos  [criar produto com aspas no nome]  500 -> 201  (aspas simples quebravam o SQL concatenado)
+IGUAL        POST   /produtos  [criar produto sem nome]  400
+IGUAL        POST   /produtos  [criar produto sem preco]  400
+IGUAL        POST   /produtos  [criar produto sem estoque]  400
+IGUAL        POST   /produtos  [criar produto preco negativo]  400
+IGUAL        POST   /produtos  [criar produto estoque negativo]  400
+IGUAL        POST   /produtos  [criar produto nome curto]  400
+IGUAL        POST   /produtos  [criar produto categoria invalida]  400
+IGUAL        POST   /produtos  [criar produto corpo vazio]  400
+INTENCIONAL  POST   /produtos  [criar produto JSON malformado]  500 -> 400  (erro do cliente deixa de gerar 500)
+INTENCIONAL  POST   /produtos  [criar produto preco texto]  500 -> 400  (entrada inválida deixa de gerar 500)
+IGUAL        PUT    /produtos/2  [atualizar produto]  200
+IGUAL        GET    /produtos/2  [conferir produto atualizado]  200
+IGUAL        PUT    /produtos/999  [atualizar produto inexistente]  404
+IGUAL        DELETE /produtos/10  [deletar produto]  200
+IGUAL        DELETE /produtos/10  [deletar produto inexistente]  404
+INTENCIONAL  GET    /usuarios  [listar usuarios]  200 -> 200  (campo senha removido da resposta)
+INTENCIONAL  GET    /usuarios/1  [buscar usuario]  200 -> 200  (campo senha removido da resposta)
+IGUAL        GET    /usuarios/999  [usuario inexistente]  404
+IGUAL        POST   /usuarios  [criar usuario]  201
+IGUAL        POST   /usuarios  [criar usuario incompleto]  400
+INTENCIONAL  POST   /usuarios  [criar usuario com email repetido]  201 -> 409  (e-mail repetido deixa de ser aceito)
+IGUAL        POST   /login  [login usuario do seed]  200
+IGUAL        POST   /login  [login usuario novo]  200
+IGUAL        POST   /login  [login senha errada]  401
+INTENCIONAL  POST   /login  [login SQL Injection]  200 -> 401  (bypass de autenticação por SQL Injection corrigido)
+IGUAL        POST   /login  [login incompleto]  400
+IGUAL        POST   /pedidos  [criar pedido]  201
+IGUAL        POST   /pedidos  [criar segundo pedido]  201
+IGUAL        GET    /produtos/1  [estoque baixado]  200
+IGUAL        POST   /pedidos  [pedido com ids em texto]  201
+IGUAL        POST   /pedidos  [pedido estoque insuficiente]  400
+IGUAL        POST   /pedidos  [pedido produto inexistente]  400
+IGUAL        POST   /pedidos  [pedido sem itens]  400
+IGUAL        POST   /pedidos  [pedido sem usuario]  400
+IGUAL        GET    /pedidos  [listar pedidos]  200
+IGUAL        GET    /pedidos/usuario/2  [pedidos do usuario]  200
+IGUAL        GET    /pedidos/usuario/1  [pedidos de usuario sem pedidos]  200
+IGUAL        PUT    /pedidos/1/status  [aprovar pedido]  200
+IGUAL        PUT    /pedidos/1/status  [status invalido]  400
+IGUAL        GET    /relatorios/vendas  [relatorio de vendas]  200
+INTENCIONAL  POST   /pedidos  [pedido quantidade negativa]  201 -> 400  (pedido com quantidade negativa aumentava o estoque e gerava total negativo)
+INTENCIONAL  POST   /pedidos  [pedido mesmo produto repetido acima do estoque]  201 -> 400  (itens repetidos furavam a checagem e deixavam estoque negativo)
+INTENCIONAL  POST   /pedidos  [pedido usuario inexistente]  201 -> 400  (pedido órfão deixa de ser criado)
+INTENCIONAL  PUT    /pedidos/999/status  [status de pedido inexistente]  200 -> 404  (antes respondia sucesso sem atualizar nada)
+IGUAL        GET    /nao-existe  [rota inexistente]  404
+IGUAL        GET    /produtos/99999999999999999999999  [produto com id gigante]  404
+IGUAL        PUT    /produtos/99999999999999999999999  [atualizar produto com id gigante]  404
+IGUAL        DELETE /produtos/99999999999999999999999  [deletar produto com id gigante]  404
+IGUAL        GET    /usuarios/99999999999999999999999  [usuario com id gigante]  404
+IGUAL        GET    /pedidos/usuario/99999999999999999999999  [pedidos de usuario com id gigante]  200
+INTENCIONAL  PUT    /pedidos/99999999999999999999999/status  [status de pedido com id gigante]  200 -> 404  (antes respondia sucesso sem atualizar nada)
+INTENCIONAL  POST   /pedidos  [pedido com produto gigante]  400 -> 400  (mesmo status; a mensagem passa a apontar o campo inválido)
+INTENCIONAL  POST   /pedidos  [pedido com quantidade gigante]  400 -> 400  (mesmo status; a mensagem passa a apontar o campo inválido)
+INTENCIONAL  POST   /produtos  [produto com estoque gigante]  201 -> 400  (estoque fora do limite do banco era gravado como número aproximado)
+INTENCIONAL  POST   /produtos  [produto com estoque decimal]  201 -> 400  (estoque precisa ser inteiro)
+INTENCIONAL  PUT    /produtos/4  [atualizar produto com nome vazio]  200 -> 400  (a atualização passa a seguir as regras da criação)
+INTENCIONAL  PUT    /produtos/4  [atualizar produto com categoria invalida]  200 -> 400  (a atualização passa a seguir as regras da criação)
+INTENCIONAL  POST   /usuarios  [cadastros simultaneos com o mesmo email]  201x18 500x2 -> 201x1 409x19  (e-mail repetido deixa de ser aceito, mesmo em requisições simultâneas)
+INTENCIONAL  POST   /admin/query  [admin query sem token]  200 -> 403  (execução de SQL exige X-Admin-Token)
+IGUAL        POST   /admin/query  [admin query com token]  200
+IGUAL        POST   /admin/query  [admin query vazia]  400
+INTENCIONAL  POST   /admin/query  [admin query de escrita]  200 -> 400  (o endpoint passou a ser somente leitura)
+INTENCIONAL  POST   /admin/reset-db  [reset sem token]  200 -> 403  (apagar o banco exige X-Admin-Token)
+IGUAL        POST   /admin/reset-db  [reset com token]  200
+IGUAL        GET    /produtos  [produtos apos reset]  200
+IGUAL        GET    /relatorios/vendas  [relatorio apos reset]  200
+
+Iguais: 54 | Mudanças intencionais: 25 | Diferenças não declaradas: 0

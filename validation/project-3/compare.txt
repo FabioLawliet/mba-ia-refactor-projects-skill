@@ -1,0 +1,74 @@
+IGUAL        GET    /  [index]  200
+IGUAL        GET    /health  [health]  200
+IGUAL        GET    /tasks  [listar tasks]  200
+IGUAL        GET    /tasks/1  [buscar task]  200
+IGUAL        GET    /tasks/999  [task inexistente]  404
+IGUAL        GET    /tasks/stats  [stats]  200
+IGUAL        GET    /tasks/search?q=bug  [busca por termo]  200
+IGUAL        GET    /tasks/search?status=pending&priority=1&user_id=1  [busca com filtros]  200
+INTENCIONAL  GET    /tasks/search?priority=abc  [busca prioridade invalida]  500 -> 400  (entrada inválida deixa de gerar 500)
+IGUAL        POST   /tasks  [criar task]  201
+IGUAL        POST   /tasks  [criar task minima]  201
+IGUAL        POST   /tasks  [criar task sem titulo]  400
+IGUAL        POST   /tasks  [criar task titulo curto]  400
+IGUAL        POST   /tasks  [criar task status invalido]  400
+IGUAL        POST   /tasks  [criar task prioridade fora da faixa]  400
+INTENCIONAL  POST   /tasks  [criar task prioridade texto]  500 -> 400  (entrada inválida deixa de gerar 500)
+IGUAL        POST   /tasks  [criar task usuario inexistente]  404
+IGUAL        POST   /tasks  [criar task categoria inexistente]  404
+IGUAL        POST   /tasks  [criar task data invalida]  400
+IGUAL        POST   /tasks  [criar task corpo vazio]  400
+INTENCIONAL  POST   /tasks  [criar task JSON malformado]  400 -> 400  (erro em JSON no lugar da página HTML do framework)
+IGUAL        PUT    /tasks/2  [atualizar task]  200
+IGUAL        PUT    /tasks/2  [atualizar task data invalida]  400
+IGUAL        PUT    /tasks/2  [atualizar task status invalido]  400
+IGUAL        PUT    /tasks/2  [atualizar task corpo vazio]  400
+IGUAL        PUT    /tasks/999  [atualizar task inexistente]  404
+IGUAL        DELETE /tasks/12  [deletar task]  200
+IGUAL        DELETE /tasks/12  [deletar task inexistente]  404
+IGUAL        GET    /users  [listar usuarios]  200
+INTENCIONAL  GET    /users/1  [buscar usuario]  200 -> 200  (hash da senha removido da resposta)
+IGUAL        GET    /users/999  [usuario inexistente]  404
+IGUAL        GET    /users/1/tasks  [tasks do usuario]  200
+IGUAL        GET    /users/999/tasks  [tasks de usuario inexistente]  404
+INTENCIONAL  POST   /users  [criar usuario]  201 -> 201  (hash da senha removido da resposta)
+IGUAL        POST   /users  [criar usuario duplicado]  409
+IGUAL        POST   /users  [criar usuario sem nome]  400
+IGUAL        POST   /users  [criar usuario email invalido]  400
+IGUAL        POST   /users  [criar usuario senha curta]  400
+IGUAL        POST   /users  [criar usuario role invalido]  400
+INTENCIONAL  POST   /login  [login usuario do seed]  200 -> 200  (sem hash da senha; token assinado no lugar de 'fake-jwt-token-<id>')
+IGUAL        POST   /login  [login senha errada]  401
+IGUAL        POST   /login  [login incompleto]  400
+INTENCIONAL  PUT    /users/4  [desativar usuario]  200 -> 200  (hash da senha removido da resposta)
+IGUAL        POST   /login  [login usuario inativo]  403
+IGUAL        PUT    /users/4  [atualizar usuario email duplicado]  409
+IGUAL        PUT    /users/4  [atualizar usuario senha curta]  400
+IGUAL        GET    /reports/summary  [relatorio geral]  200
+IGUAL        GET    /reports/user/1  [relatorio do usuario]  200
+IGUAL        GET    /reports/user/999  [relatorio de usuario inexistente]  404
+IGUAL        GET    /categories  [listar categorias]  200
+IGUAL        POST   /categories  [criar categoria]  201
+IGUAL        POST   /categories  [criar categoria sem nome]  400
+IGUAL        PUT    /categories/5  [atualizar categoria]  200
+IGUAL        PUT    /categories/999  [atualizar categoria inexistente]  404
+INTENCIONAL  PUT    /categories/5  [atualizar categoria com corpo invalido]  200 -> 400  (entrada inválida deixa de ser aceita como atualização vazia)
+IGUAL        DELETE /categories/4  [deletar categoria com tasks]  200
+IGUAL        GET    /tasks/4  [task ficou sem categoria]  200
+IGUAL        DELETE /categories/4  [deletar categoria inexistente]  404
+IGUAL        DELETE /users/2  [deletar usuario com tasks]  200
+IGUAL        DELETE /users/2  [deletar usuario inexistente]  404
+IGUAL        GET    /tasks  [listar tasks no fim]  200
+IGUAL        GET    /tasks/stats  [stats no fim]  200
+IGUAL        GET    /nao-existe  [rota inexistente]  404
+INTENCIONAL  GET    /tasks/99999999999999999999999  [task com id gigante]  500 -> 404  (entrada inválida deixa de gerar 500)
+INTENCIONAL  DELETE /users/99999999999999999999999  [usuario com id gigante]  500 -> 404  (entrada inválida deixa de gerar 500)
+INTENCIONAL  GET    /tasks/search?user_id=99999999999999999999999  [busca com usuario gigante]  500 -> 400  (entrada inválida deixa de gerar 500)
+INTENCIONAL  POST   /tasks  [task com usuario gigante]  500 -> 400  (entrada inválida deixa de gerar 500)
+IGUAL        POST   /tasks  [task com numeros equivalentes]  201
+INTENCIONAL  PUT    /users/3  [reativar usuario com 1]  200 -> 200  (hash da senha removido da resposta)
+INTENCIONAL  PUT    /users/3  [atualizar usuario com nome vazio]  200 -> 400  (nome é obrigatório também na atualização)
+IGUAL        POST   /users  [cadastros simultaneos com o mesmo email]  201x1 409x19
+IGUAL        GET    /tasks/search?q=Equivalentes  [task criada com numeros equivalentes]  200
+
+Iguais: 58 | Mudanças intencionais: 14 | Diferenças não declaradas: 0

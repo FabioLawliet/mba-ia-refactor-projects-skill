@@ -1,0 +1,1218 @@
+[
+  {
+    "name": "index",
+    "status": 200,
+    "body": {
+      "message": "Task Manager API",
+      "version": "1.0"
+    }
+  },
+  {
+    "name": "health",
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "timestamp": "<timestamp>"
+    }
+  },
+  {
+    "name": "listar tasks",
+    "status": 200,
+    "body": [
+      {
+        "category_id": 1,
+        "category_name": "Backend",
+        "created_at": "<timestamp>",
+        "description": "Adicionar autenticação real com JWT",
+        "due_date": "<timestamp>",
+        "id": 1,
+        "overdue": true,
+        "priority": 1,
+        "status": "pending",
+        "tags": [],
+        "title": "Implementar autenticação JWT",
+        "updated_at": "<timestamp>",
+        "user_id": 1,
+        "user_name": "João Silva"
+      },
+      {
+        "category_id": 2,
+        "category_name": "Frontend",
+        "created_at": "<timestamp>",
+        "description": "Tela de login responsiva",
+        "due_date": "<timestamp>",
+        "id": 2,
+        "overdue": false,
+        "priority": 2,
+        "status": "in_progress",
+        "tags": [],
+        "title": "Criar tela de login",
+        "updated_at": "<timestamp>",
+        "user_id": 2,
+        "user_name": "Maria Santos"
+      },
+      {
+        "category_id": 3,
+        "category_name": "DevOps",
+        "created_at": "<timestamp>",
+        "description": "Pipeline com GitHub Actions",
+        "due_date": null,
+        "id": 3,
+        "overdue": false,
+        "priority": 2,
+        "status": "done",
+        "tags": [
+          "devops",
+          "ci",
+          "github"
+        ],
+        "title": "Configurar CI/CD",
+        "updated_at": "<timestamp>",
+        "user_id": 3,
+        "user_name": "Pedro Oliveira"
+      },
+      {
+        "category_id": 4,
+        "category_name": "Bug",
+        "created_at": "<timestamp>",
+        "description": "Filtro não funciona com caracteres especiais",
+        "due_date": "<timestamp>",
+        "id": 4,
+        "overdue": true,
+        "priority": 1,
+        "status": "pending",
+        "tags": [],
+        "title": "Corrigir bug no filtro de busca",
+        "updated_at": "<timestamp>",
+        "user_id": 1,
+        "user_name": "João Silva"
+      },
+      {
+        "category_id": 1,
+        "category_name": "Backend",
+        "created_at": "<timestamp>",
+        "description": "Endpoints retornam todos os registros",
+        "due_date": "<timestamp>",
+        "id": 5,
+        "overdue": false,
+        "priority": 3,
+        "status": "pending",
+        "tags": [],
+        "title": "Adicionar paginação na API",
+        "updated_at": "<timestamp>",
+        "user_id": 1,
+        "user_name": "João Silva"
+      },
+      {
+        "category_id": 1,
+        "category_name": "Backend",
+        "created_at": "<timestamp>",
+        "description": "Cobertura mínima de 80%",
+        "due_date": null,
+        "id": 6,
+        "overdue": false,
+        "priority": 2,
+        "status": "pending",
+        "tags": [],
+        "title": "Escrever testes unitários",
+        "updated_at": "<timestamp>",
+        "user_id": 2,
+        "user_name": "Maria Santos"
+      },
+      {
+        "category_id": 1,
+        "category_name": "Backend",
+        "created_at": "<timestamp>",
+        "description": "Gerar documentação automática",
+        "due_date": null,
+        "id": 7,
+        "overdue": false,
+        "priority": 4,
+        "status": "cancelled",
+        "tags": [],
+        "title": "Documentar API com Swagger",
+        "updated_at": "<timestamp>",
+        "user_id": 3,
+        "user_name": "Pedro Oliveira"
+      },
+      {
+        "category_id": 1,
+        "category_name": "Backend",
+        "created_at": "<timestamp>",
+        "description": "Melhorar organização dos models",
+        "due_date": null,
+        "id": 8,
+        "overdue": false,
+        "priority": 3,
+        "status": "in_progress",
+        "tags": [
+          "refactor",
+          "tech-debt"
+        ],
+        "title": "Refatorar models",
+        "updated_at": "<timestamp>",
+        "user_id": 2,
+        "user_name": "Maria Santos"
+      },
+      {
+        "category_id": 3,
+        "category_name": "DevOps",
+        "created_at": "<timestamp>",
+        "description": "Prometheus + Grafana",
+        "due_date": "<timestamp>",
+        "id": 9,
+        "overdue": false,
+        "priority": 4,
+        "status": "pending",
+        "tags": [],
+        "title": "Configurar monitoramento",
+        "updated_at": "<timestamp>",
+        "user_id": 3,
+        "user_name": "Pedro Oliveira"
+      },
+      {
+        "category_id": 1,
+        "category_name": "Backend",
+        "created_at": "<timestamp>",
+        "description": "Usar marshmallow ou pydantic",
+        "due_date": null,
+        "id": 10,
+        "overdue": false,
+        "priority": 3,
+        "status": "pending",
+        "tags": [
+          "improvement",
+          "validation"
+        ],
+        "title": "Melhorar validações de input",
+        "updated_at": "<timestamp>",
+        "user_id": 1,
+        "user_name": "João Silva"
+      }
+    ]
+  },
+  {
+    "name": "buscar task",
+    "status": 200,
+    "body": {
+      "category_id": 1,
+      "created_at": "<timestamp>",
+      "description": "Adicionar autenticação real com JWT",
+      "due_date": "<timestamp>",
+      "id": 1,
+      "overdue": true,
+      "priority": 1,
+      "status": "pending",
+      "tags": [],
+      "title": "Implementar autenticação JWT",
+      "updated_at": "<timestamp>",
+      "user_id": 1
+    }
+  },
+  {
+    "name": "task inexistente",
+    "status": 404,
+    "body": {
+      "error": "Task não encontrada"
+    }
+  },
+  {
+    "name": "stats",
+    "status": 200,
+    "body": {
+      "cancelled": 1,
+      "completion_rate": 10.0,
+      "done": 1,
+      "in_progress": 2,
+      "overdue": 2,
+      "pending": 6,
+      "total": 10
+    }
+  },
+  {
+    "name": "busca por termo",
+    "status": 200,
+    "body": [
+      {
+        "category_id": 4,
+        "created_at": "<timestamp>",
+        "description": "Filtro não funciona com caracteres especiais",
+        "due_date": "<timestamp>",
+        "id": 4,
+        "priority": 1,
+        "status": "pending",
+        "tags": [],
+        "title": "Corrigir bug no filtro de busca",
+        "updated_at": "<timestamp>",
+        "user_id": 1
+      }
+    ]
+  },
+  {
+    "name": "busca com filtros",
+    "status": 200,
+    "body": [
+      {
+        "category_id": 1,
+        "created_at": "<timestamp>",
+        "description": "Adicionar autenticação real com JWT",
+        "due_date": "<timestamp>",
+        "id": 1,
+        "priority": 1,
+        "status": "pending",
+        "tags": [],
+        "title": "Implementar autenticação JWT",
+        "updated_at": "<timestamp>",
+        "user_id": 1
+      },
+      {
+        "category_id": 4,
+        "created_at": "<timestamp>",
+        "description": "Filtro não funciona com caracteres especiais",
+        "due_date": "<timestamp>",
+        "id": 4,
+        "priority": 1,
+        "status": "pending",
+        "tags": [],
+        "title": "Corrigir bug no filtro de busca",
+        "updated_at": "<timestamp>",
+        "user_id": 1
+      }
+    ]
+  },
+  {
+    "name": "busca prioridade invalida",
+    "status": 400,
+    "body": {
+      "error": "Parâmetro priority deve ser um número inteiro"
+    }
+  },
+  {
+    "name": "criar task",
+    "status": 201,
+    "body": {
+      "category_id": 1,
+      "created_at": "<timestamp>",
+      "description": "d",
+      "due_date": "<timestamp>",
+      "id": 11,
+      "priority": 2,
+      "status": "pending",
+      "tags": [
+        "a",
+        "b"
+      ],
+      "title": "Nova task",
+      "updated_at": "<timestamp>",
+      "user_id": 2
+    }
+  },
+  {
+    "name": "criar task minima",
+    "status": 201,
+    "body": {
+      "category_id": null,
+      "created_at": "<timestamp>",
+      "description": "",
+      "due_date": null,
+      "id": 12,
+      "priority": 3,
+      "status": "pending",
+      "tags": [],
+      "title": "Minima",
+      "updated_at": "<timestamp>",
+      "user_id": null
+    }
+  },
+  {
+    "name": "criar task sem titulo",
+    "status": 400,
+    "body": {
+      "error": "Título é obrigatório"
+    }
+  },
+  {
+    "name": "criar task titulo curto",
+    "status": 400,
+    "body": {
+      "error": "Título muito curto"
+    }
+  },
+  {
+    "name": "criar task status invalido",
+    "status": 400,
+    "body": {
+      "error": "Status inválido"
+    }
+  },
+  {
+    "name": "criar task prioridade fora da faixa",
+    "status": 400,
+    "body": {
+      "error": "Prioridade deve ser entre 1 e 5"
+    }
+  },
+  {
+    "name": "criar task prioridade texto",
+    "status": 400,
+    "body": {
+      "error": "Prioridade deve ser entre 1 e 5"
+    }
+  },
+  {
+    "name": "criar task usuario inexistente",
+    "status": 404,
+    "body": {
+      "error": "Usuário não encontrado"
+    }
+  },
+  {
+    "name": "criar task categoria inexistente",
+    "status": 404,
+    "body": {
+      "error": "Categoria não encontrada"
+    }
+  },
+  {
+    "name": "criar task data invalida",
+    "status": 400,
+    "body": {
+      "error": "Formato de data inválido. Use YYYY-MM-DD"
+    }
+  },
+  {
+    "name": "criar task corpo vazio",
+    "status": 400,
+    "body": {
+      "error": "Dados inválidos"
+    }
+  },
+  {
+    "name": "criar task JSON malformado",
+    "status": 400,
+    "body": {
+      "error": "O corpo da requisição deve ser um JSON válido"
+    }
+  },
+  {
+    "name": "atualizar task",
+    "status": 200,
+    "body": {
+      "category_id": null,
+      "created_at": "<timestamp>",
+      "description": "Tela de login responsiva",
+      "due_date": null,
+      "id": 2,
+      "priority": 5,
+      "status": "done",
+      "tags": [
+        "x",
+        "y"
+      ],
+      "title": "Tela pronta",
+      "updated_at": "<timestamp>",
+      "user_id": 3
+    }
+  },
+  {
+    "name": "atualizar task data invalida",
+    "status": 400,
+    "body": {
+      "error": "Formato de data inválido"
+    }
+  },
+  {
+    "name": "atualizar task status invalido",
+    "status": 400,
+    "body": {
+      "error": "Status inválido"
+    }
+  },
+  {
+    "name": "atualizar task corpo vazio",
+    "status": 400,
+    "body": {
+      "error": "Dados inválidos"
+    }
+  },
+  {
+    "name": "atualizar task inexistente",
+    "status": 404,
+    "body": {
+      "error": "Task não encontrada"
+    }
+  },
+  {
+    "name": "deletar task",
+    "status": 200,
+    "body": {
+      "message": "Task deletada com sucesso"
+    }
+  },
+  {
+    "name": "deletar task inexistente",
+    "status": 404,
+    "body": {
+      "error": "Task não encontrada"
+    }
+  },
+  {
+    "name": "listar usuarios",
+    "status": 200,
+    "body": [
+      {
+        "active": true,
+        "created_at": "<timestamp>",
+        "email": "joao@email.com",
+        "id": 1,
+        "name": "João Silva",
+        "role": "admin",
+        "task_count": 4
+      },
+      {
+        "active": true,
+        "created_at": "<timestamp>",
+        "email": "maria@email.com",
+        "id": 2,
+        "name": "Maria Santos",
+        "role": "user",
+        "task_count": 3
+      },
+      {
+        "active": true,
+        "created_at": "<timestamp>",
+        "email": "pedro@email.com",
+        "id": 3,
+        "name": "Pedro Oliveira",
+        "role": "manager",
+        "task_count": 4
+      }
+    ]
+  },
+  {
+    "name": "buscar usuario",
+    "status": 200,
+    "body": {
+      "active": true,
+      "created_at": "<timestamp>",
+      "email": "joao@email.com",
+      "id": 1,
+      "name": "João Silva",
+      "role": "admin",
+      "tasks": [
+        {
+          "category_id": 1,
+          "created_at": "<timestamp>",
+          "description": "Adicionar autenticação real com JWT",
+          "due_date": "<timestamp>",
+          "id": 1,
+          "priority": 1,
+          "status": "pending",
+          "tags": [],
+          "title": "Implementar autenticação JWT",
+          "updated_at": "<timestamp>",
+          "user_id": 1
+        },
+        {
+          "category_id": 4,
+          "created_at": "<timestamp>",
+          "description": "Filtro não funciona com caracteres especiais",
+          "due_date": "<timestamp>",
+          "id": 4,
+          "priority": 1,
+          "status": "pending",
+          "tags": [],
+          "title": "Corrigir bug no filtro de busca",
+          "updated_at": "<timestamp>",
+          "user_id": 1
+        },
+        {
+          "category_id": 1,
+          "created_at": "<timestamp>",
+          "description": "Endpoints retornam todos os registros",
+          "due_date": "<timestamp>",
+          "id": 5,
+          "priority": 3,
+          "status": "pending",
+          "tags": [],
+          "title": "Adicionar paginação na API",
+          "updated_at": "<timestamp>",
+          "user_id": 1
+        },
+        {
+          "category_id": 1,
+          "created_at": "<timestamp>",
+          "description": "Usar marshmallow ou pydantic",
+          "due_date": null,
+          "id": 10,
+          "priority": 3,
+          "status": "pending",
+          "tags": [
+            "improvement",
+            "validation"
+          ],
+          "title": "Melhorar validações de input",
+          "updated_at": "<timestamp>",
+          "user_id": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "usuario inexistente",
+    "status": 404,
+    "body": {
+      "error": "Usuário não encontrado"
+    }
+  },
+  {
+    "name": "tasks do usuario",
+    "status": 200,
+    "body": [
+      {
+        "created_at": "<timestamp>",
+        "description": "Adicionar autenticação real com JWT",
+        "due_date": "<timestamp>",
+        "id": 1,
+        "overdue": true,
+        "priority": 1,
+        "status": "pending",
+        "title": "Implementar autenticação JWT"
+      },
+      {
+        "created_at": "<timestamp>",
+        "description": "Filtro não funciona com caracteres especiais",
+        "due_date": "<timestamp>",
+        "id": 4,
+        "overdue": true,
+        "priority": 1,
+        "status": "pending",
+        "title": "Corrigir bug no filtro de busca"
+      },
+      {
+        "created_at": "<timestamp>",
+        "description": "Endpoints retornam todos os registros",
+        "due_date": "<timestamp>",
+        "id": 5,
+        "overdue": false,
+        "priority": 3,
+        "status": "pending",
+        "title": "Adicionar paginação na API"
+      },
+      {
+        "created_at": "<timestamp>",
+        "description": "Usar marshmallow ou pydantic",
+        "due_date": null,
+        "id": 10,
+        "overdue": false,
+        "priority": 3,
+        "status": "pending",
+        "title": "Melhorar validações de input"
+      }
+    ]
+  },
+  {
+    "name": "tasks de usuario inexistente",
+    "status": 404,
+    "body": {
+      "error": "Usuário não encontrado"
+    }
+  },
+  {
+    "name": "criar usuario",
+    "status": 201,
+    "body": {
+      "active": true,
+      "created_at": "<timestamp>",
+      "email": "ana@email.com",
+      "id": 4,
+      "name": "Ana",
+      "role": "user"
+    }
+  },
+  {
+    "name": "criar usuario duplicado",
+    "status": 409,
+    "body": {
+      "error": "Email já cadastrado"
+    }
+  },
+  {
+    "name": "criar usuario sem nome",
+    "status": 400,
+    "body": {
+      "error": "Nome é obrigatório"
+    }
+  },
+  {
+    "name": "criar usuario email invalido",
+    "status": 400,
+    "body": {
+      "error": "Email inválido"
+    }
+  },
+  {
+    "name": "criar usuario senha curta",
+    "status": 400,
+    "body": {
+      "error": "Senha deve ter no mínimo 4 caracteres"
+    }
+  },
+  {
+    "name": "criar usuario role invalido",
+    "status": 400,
+    "body": {
+      "error": "Role inválido"
+    }
+  },
+  {
+    "name": "login usuario do seed",
+    "status": 200,
+    "body": {
+      "message": "Login realizado com sucesso",
+      "token": "eyJ1c2VyX2lkIjoxfQ.ay85sw.C45KDiQeyJ7LUaC9L4uMWI0dS08",
+      "user": {
+        "active": true,
+        "created_at": "<timestamp>",
+        "email": "joao@email.com",
+        "id": 1,
+        "name": "João Silva",
+        "role": "admin"
+      }
+    }
+  },
+  {
+    "name": "login senha errada",
+    "status": 401,
+    "body": {
+      "error": "Credenciais inválidas"
+    }
+  },
+  {
+    "name": "login incompleto",
+    "status": 400,
+    "body": {
+      "error": "Email e senha são obrigatórios"
+    }
+  },
+  {
+    "name": "desativar usuario",
+    "status": 200,
+    "body": {
+      "active": false,
+      "created_at": "<timestamp>",
+      "email": "ana@email.com",
+      "id": 4,
+      "name": "Ana B",
+      "role": "manager"
+    }
+  },
+  {
+    "name": "login usuario inativo",
+    "status": 403,
+    "body": {
+      "error": "Usuário inativo"
+    }
+  },
+  {
+    "name": "atualizar usuario email duplicado",
+    "status": 409,
+    "body": {
+      "error": "Email já cadastrado"
+    }
+  },
+  {
+    "name": "atualizar usuario senha curta",
+    "status": 400,
+    "body": {
+      "error": "Senha muito curta"
+    }
+  },
+  {
+    "name": "relatorio geral",
+    "status": 200,
+    "body": {
+      "generated_at": "<timestamp>",
+      "overdue": {
+        "count": 3,
+        "tasks": [
+          {
+            "days_overdue": 3,
+            "due_date": "<timestamp>",
+            "id": 1,
+            "title": "Implementar autenticação JWT"
+          },
+          {
+            "days_overdue": 1,
+            "due_date": "<timestamp>",
+            "id": 4,
+            "title": "Corrigir bug no filtro de busca"
+          },
+          {
+            "days_overdue": 2551,
+            "due_date": "<timestamp>",
+            "id": 11,
+            "title": "Nova task"
+          }
+        ]
+      },
+      "overview": {
+        "total_categories": 4,
+        "total_tasks": 11,
+        "total_users": 4
+      },
+      "recent_activity": {
+        "tasks_completed_last_7_days": 2,
+        "tasks_created_last_7_days": 11
+      },
+      "tasks_by_priority": {
+        "critical": 2,
+        "high": 3,
+        "low": 2,
+        "medium": 3,
+        "minimal": 1
+      },
+      "tasks_by_status": {
+        "cancelled": 1,
+        "done": 2,
+        "in_progress": 1,
+        "pending": 7
+      },
+      "user_productivity": [
+        {
+          "completed_tasks": 0,
+          "completion_rate": 0.0,
+          "total_tasks": 4,
+          "user_id": 1,
+          "user_name": "João Silva"
+        },
+        {
+          "completed_tasks": 0,
+          "completion_rate": 0.0,
+          "total_tasks": 3,
+          "user_id": 2,
+          "user_name": "Maria Santos"
+        },
+        {
+          "completed_tasks": 2,
+          "completion_rate": 50.0,
+          "total_tasks": 4,
+          "user_id": 3,
+          "user_name": "Pedro Oliveira"
+        },
+        {
+          "completed_tasks": 0,
+          "completion_rate": 0,
+          "total_tasks": 0,
+          "user_id": 4,
+          "user_name": "Ana B"
+        }
+      ]
+    }
+  },
+  {
+    "name": "relatorio do usuario",
+    "status": 200,
+    "body": {
+      "statistics": {
+        "cancelled": 0,
+        "completion_rate": 0.0,
+        "done": 0,
+        "high_priority": 2,
+        "in_progress": 0,
+        "overdue": 2,
+        "pending": 4,
+        "total_tasks": 4
+      },
+      "user": {
+        "email": "joao@email.com",
+        "id": 1,
+        "name": "João Silva"
+      }
+    }
+  },
+  {
+    "name": "relatorio de usuario inexistente",
+    "status": 404,
+    "body": {
+      "error": "Usuário não encontrado"
+    }
+  },
+  {
+    "name": "listar categorias",
+    "status": 200,
+    "body": [
+      {
+        "color": "#3498db",
+        "created_at": "<timestamp>",
+        "description": "Tarefas de backend",
+        "id": 1,
+        "name": "Backend",
+        "task_count": 7
+      },
+      {
+        "color": "#2ecc71",
+        "created_at": "<timestamp>",
+        "description": "Tarefas de frontend",
+        "id": 2,
+        "name": "Frontend",
+        "task_count": 0
+      },
+      {
+        "color": "#e74c3c",
+        "created_at": "<timestamp>",
+        "description": "Tarefas de infraestrutura",
+        "id": 3,
+        "name": "DevOps",
+        "task_count": 2
+      },
+      {
+        "color": "#e67e22",
+        "created_at": "<timestamp>",
+        "description": "Correção de bugs",
+        "id": 4,
+        "name": "Bug",
+        "task_count": 1
+      }
+    ]
+  },
+  {
+    "name": "criar categoria",
+    "status": 201,
+    "body": {
+      "color": "#000000",
+      "created_at": "<timestamp>",
+      "description": "Documentos",
+      "id": 5,
+      "name": "Docs"
+    }
+  },
+  {
+    "name": "criar categoria sem nome",
+    "status": 400,
+    "body": {
+      "error": "Nome é obrigatório"
+    }
+  },
+  {
+    "name": "atualizar categoria",
+    "status": 200,
+    "body": {
+      "color": "#ffffff",
+      "created_at": "<timestamp>",
+      "description": "Documentos",
+      "id": 5,
+      "name": "Docs"
+    }
+  },
+  {
+    "name": "atualizar categoria inexistente",
+    "status": 404,
+    "body": {
+      "error": "Categoria não encontrada"
+    }
+  },
+  {
+    "name": "atualizar categoria com corpo invalido",
+    "status": 400,
+    "body": {
+      "error": "Dados inválidos"
+    }
+  },
+  {
+    "name": "deletar categoria com tasks",
+    "status": 200,
+    "body": {
+      "message": "Categoria deletada"
+    }
+  },
+  {
+    "name": "task ficou sem categoria",
+    "status": 200,
+    "body": {
+      "category_id": null,
+      "created_at": "<timestamp>",
+      "description": "Filtro não funciona com caracteres especiais",
+      "due_date": "<timestamp>",
+      "id": 4,
+      "overdue": true,
+      "priority": 1,
+      "status": "pending",
+      "tags": [],
+      "title": "Corrigir bug no filtro de busca",
+      "updated_at": "<timestamp>",
+      "user_id": 1
+    }
+  },
+  {
+    "name": "deletar categoria inexistente",
+    "status": 404,
+    "body": {
+      "error": "Categoria não encontrada"
+    }
+  },
+  {
+    "name": "deletar usuario com tasks",
+    "status": 200,
+    "body": {
+      "message": "Usuário deletado com sucesso"
+    }
+  },
+  {
+    "name": "deletar usuario inexistente",
+    "status": 404,
+    "body": {
+      "error": "Usuário não encontrado"
+    }
+  },
+  {
+    "name": "listar tasks no fim",
+    "status": 200,
+    "body": [
+      {
+        "category_id": 1,
+        "category_name": "Backend",
+        "created_at": "<timestamp>",
+        "description": "Adicionar autenticação real com JWT",
+        "due_date": "<timestamp>",
+        "id": 1,
+        "overdue": true,
+        "priority": 1,
+        "status": "pending",
+        "tags": [],
+        "title": "Implementar autenticação JWT",
+        "updated_at": "<timestamp>",
+        "user_id": 1,
+        "user_name": "João Silva"
+      },
+      {
+        "category_id": null,
+        "category_name": null,
+        "created_at": "<timestamp>",
+        "description": "Tela de login responsiva",
+        "due_date": null,
+        "id": 2,
+        "overdue": false,
+        "priority": 5,
+        "status": "done",
+        "tags": [
+          "x",
+          "y"
+        ],
+        "title": "Tela pronta",
+        "updated_at": "<timestamp>",
+        "user_id": 3,
+        "user_name": "Pedro Oliveira"
+      },
+      {
+        "category_id": 3,
+        "category_name": "DevOps",
+        "created_at": "<timestamp>",
+        "description": "Pipeline com GitHub Actions",
+        "due_date": null,
+        "id": 3,
+        "overdue": false,
+        "priority": 2,
+        "status": "done",
+        "tags": [
+          "devops",
+          "ci",
+          "github"
+        ],
+        "title": "Configurar CI/CD",
+        "updated_at": "<timestamp>",
+        "user_id": 3,
+        "user_name": "Pedro Oliveira"
+      },
+      {
+        "category_id": null,
+        "category_name": null,
+        "created_at": "<timestamp>",
+        "description": "Filtro não funciona com caracteres especiais",
+        "due_date": "<timestamp>",
+        "id": 4,
+        "overdue": true,
+        "priority": 1,
+        "status": "pending",
+        "tags": [],
+        "title": "Corrigir bug no filtro de busca",
+        "updated_at": "<timestamp>",
+        "user_id": 1,
+        "user_name": "João Silva"
+      },
+      {
+        "category_id": 1,
+        "category_name": "Backend",
+        "created_at": "<timestamp>",
+        "description": "Endpoints retornam todos os registros",
+        "due_date": "<timestamp>",
+        "id": 5,
+        "overdue": false,
+        "priority": 3,
+        "status": "pending",
+        "tags": [],
+        "title": "Adicionar paginação na API",
+        "updated_at": "<timestamp>",
+        "user_id": 1,
+        "user_name": "João Silva"
+      },
+      {
+        "category_id": 1,
+        "category_name": "Backend",
+        "created_at": "<timestamp>",
+        "description": "Gerar documentação automática",
+        "due_date": null,
+        "id": 7,
+        "overdue": false,
+        "priority": 4,
+        "status": "cancelled",
+        "tags": [],
+        "title": "Documentar API com Swagger",
+        "updated_at": "<timestamp>",
+        "user_id": 3,
+        "user_name": "Pedro Oliveira"
+      },
+      {
+        "category_id": 3,
+        "category_name": "DevOps",
+        "created_at": "<timestamp>",
+        "description": "Prometheus + Grafana",
+        "due_date": "<timestamp>",
+        "id": 9,
+        "overdue": false,
+        "priority": 4,
+        "status": "pending",
+        "tags": [],
+        "title": "Configurar monitoramento",
+        "updated_at": "<timestamp>",
+        "user_id": 3,
+        "user_name": "Pedro Oliveira"
+      },
+      {
+        "category_id": 1,
+        "category_name": "Backend",
+        "created_at": "<timestamp>",
+        "description": "Usar marshmallow ou pydantic",
+        "due_date": null,
+        "id": 10,
+        "overdue": false,
+        "priority": 3,
+        "status": "pending",
+        "tags": [
+          "improvement",
+          "validation"
+        ],
+        "title": "Melhorar validações de input",
+        "updated_at": "<timestamp>",
+        "user_id": 1,
+        "user_name": "João Silva"
+      }
+    ]
+  },
+  {
+    "name": "stats no fim",
+    "status": 200,
+    "body": {
+      "cancelled": 1,
+      "completion_rate": 25.0,
+      "done": 2,
+      "in_progress": 0,
+      "overdue": 2,
+      "pending": 5,
+      "total": 8
+    }
+  },
+  {
+    "name": "rota inexistente",
+    "status": 404,
+    "body": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n"
+  },
+  {
+    "name": "task com id gigante",
+    "status": 404,
+    "body": {
+      "error": "Task não encontrada"
+    }
+  },
+  {
+    "name": "usuario com id gigante",
+    "status": 404,
+    "body": {
+      "error": "Usuário não encontrado"
+    }
+  },
+  {
+    "name": "busca com usuario gigante",
+    "status": 400,
+    "body": {
+      "error": "Parâmetro user_id deve ser um número inteiro"
+    }
+  },
+  {
+    "name": "task com usuario gigante",
+    "status": 400,
+    "body": {
+      "error": "Campo user_id deve ser um número inteiro"
+    }
+  },
+  {
+    "name": "task com numeros equivalentes",
+    "status": 201,
+    "body": {
+      "category_id": 1,
+      "created_at": "<timestamp>",
+      "description": "",
+      "due_date": null,
+      "id": 11,
+      "priority": 3,
+      "status": "pending",
+      "tags": [],
+      "title": "Equivalentes",
+      "updated_at": "<timestamp>",
+      "user_id": 1
+    }
+  },
+  {
+    "name": "reativar usuario com 1",
+    "status": 200,
+    "body": {
+      "active": true,
+      "created_at": "<timestamp>",
+      "email": "pedro@email.com",
+      "id": 3,
+      "name": "Pedro Oliveira",
+      "role": "manager"
+    }
+  },
+  {
+    "name": "atualizar usuario com nome vazio",
+    "status": 400,
+    "body": {
+      "error": "Nome é obrigatório"
+    }
+  },
+  {
+    "name": "cadastros simultaneos com o mesmo email",
+    "status": "201x1 409x19",
+    "body": null
+  },
+  {
+    "name": "task criada com numeros equivalentes",
+    "status": 200,
+    "body": [
+      {
+        "category_id": 1,
+        "created_at": "<timestamp>",
+        "description": "",
+        "due_date": null,
+        "id": 11,
+        "priority": 3,
+        "status": "pending",
+        "tags": [],
+        "title": "Equivalentes",
+        "updated_at": "<timestamp>",
+        "user_id": 1
+      }
+    ]
+  }
+]

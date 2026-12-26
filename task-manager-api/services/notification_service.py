@@ -1,48 +1,43 @@
+"""Envio de e-mails. Ainda não é acionado por nenhuma rota, como na versão original."""
+import logging
 import smtplib
-from datetime import datetime
+from email.message import EmailMessage
+
+logger = logging.getLogger(__name__)
+
 
 class NotificationService:
-    def __init__(self):
-        self.notifications = []
-        self.email_host = 'smtp.gmail.com'
-        self.email_port = 587
-        self.email_user = 'taskmanager@gmail.com'
-        self.email_password = 'senha123'
+    def __init__(self, config):
+        self.host = config['SMTP_HOST']
+        self.port = config['SMTP_PORT']
+        self.user = config['SMTP_USER']
+        self.password = config['SMTP_PASSWORD']
 
     def send_email(self, to, subject, body):
         try:
-
-            server = smtplib.SMTP(self.email_host, self.email_port)
-            server.starttls()
-            server.login(self.email_user, self.email_password)
-            message = f"Subject: {subject}\n\n{body}"
-            server.sendmail(self.email_user, to, message)
-            server.quit()
-            print(f"Email enviado para {to}")
-            return True
-        except Exception as e:
-            print(f"Erro ao enviar email: {str(e)}")
+            message = EmailMessage()
+            message['From'], message['To'], message['Subject'] = self.user, to, subject
+            message.set_content(body)
+            with smtplib.SMTP(self.host, self.port) as server:
+                server.starttls()
+                server.login(self.user, self.password)
+                server.send_message(message)
+        except (smtplib.SMTPException, OSError, ValueError):  # ValueError: quebra de linha no assunto
+            logger.exception('Falha ao enviar e-mail')
             return False
+        return True
 
     def notify_task_assigned(self, user, task):
-        subject = f"Nova task atribuída: {task.title}"
-        body = f"Olá {user.name},\n\nA task '{task.title}' foi atribuída a você.\n\nPrioridade: {task.priority}\nStatus: {task.status}"
-        self.send_email(user.email, subject, body)
-        self.notifications.append({
-            'type': 'task_assigned',
-            'user_id': user.id,
-            'task_id': task.id,
-            'timestamp': datetime.utcnow()
-        })
+        return self.send_email(
+            user.email,
+            f'Nova task atribuída: {task.title}',
+            f"Olá {user.name},\n\nA task '{task.title}' foi atribuída a você.\n\n"
+            f'Prioridade: {task.priority}\nStatus: {task.status}',
+        )
 
     def notify_task_overdue(self, user, task):
-        subject = f"Task atrasada: {task.title}"
-        body = f"Olá {user.name},\n\nA task '{task.title}' está atrasada!\n\nData limite: {task.due_date}"
-        self.send_email(user.email, subject, body)
-
-    def get_notifications(self, user_id):
-        result = []
-        for n in self.notifications:
-            if n['user_id'] == user_id:
-                result.append(n)
-        return result
+        return self.send_email(
+            user.email,
+            f'Task atrasada: {task.title}',
+            f"Olá {user.name},\n\nA task '{task.title}' está atrasada!\n\nData limite: {task.due_date}",
+        )

@@ -1,0 +1,22 @@
+IGUAL        GET    /api/admin/financial-report  [relatorio inicial]  200
+IGUAL        POST   /api/checkout  [checkout sucesso (api.http)]  200
+IGUAL        POST   /api/checkout  [checkout recusado (api.http)]  400
+IGUAL        POST   /api/checkout  [checkout usuario existente]  200
+IGUAL        POST   /api/checkout  [checkout sem senha]  200
+IGUAL        POST   /api/checkout  [checkout curso inexistente]  404
+IGUAL        POST   /api/checkout  [checkout incompleto]  400
+INTENCIONAL  POST   /api/checkout  [checkout JSON malformado]  400 -> 400  (a resposta deixa de expor stack trace do Express)
+IGUAL        GET    /api/admin/financial-report  [relatorio apos checkouts]  200
+INTENCIONAL  DELETE /api/users/1  [deletar usuario (api.http)]  200 -> 200  (matrículas e pagamentos agora são removidos junto, e a mensagem reflete isso)
+INTENCIONAL  GET    /api/admin/financial-report  [relatorio apos deletar]  200 -> 200  (sem registros órfãos ('Unknown') do usuário deletado)
+IGUAL        GET    /api/nao-existe  [rota inexistente]  404
+IGUAL        POST   /api/checkout  [checkout com nome numerico]  200
+IGUAL        POST   /api/checkout  [checkout com curso em texto]  200
+IGUAL        POST   /api/checkout  [checkout corpo vazio]  400
+IGUAL        POST   /api/checkout  [checkouts simultaneos]  200x20
+INTENCIONAL  DELETE /api/users/9999  [deletar usuario inexistente]  200 -> 404  (antes respondia sucesso sem excluir nada)
+INTENCIONAL  DELETE /api/users/abc  [deletar usuario com id em texto]  200 -> 404  (antes respondia sucesso sem excluir nada)
+INTENCIONAL  POST   /api/checkout  [checkout com cartao numerico]  None -> 400  (antes uma exceção em callback derrubava o processo Node)
+INTENCIONAL  GET    /api/admin/financial-report  [servidor continua no ar]  None -> 200  (antes o servidor já tinha caído no passo anterior)
+
+Iguais: 13 | Mudanças intencionais: 7 | Diferenças não declaradas: 0

@@ -1,0 +1,292 @@
+[
+  {
+    "name": "relatorio inicial",
+    "status": 200,
+    "body": [
+      {
+        "course": "Clean Architecture",
+        "revenue": 997,
+        "students": [
+          {
+            "student": "Leonan",
+            "paid": 997
+          }
+        ]
+      },
+      {
+        "course": "Docker",
+        "revenue": 0,
+        "students": []
+      }
+    ]
+  },
+  {
+    "name": "checkout sucesso (api.http)",
+    "status": 200,
+    "body": {
+      "msg": "Sucesso",
+      "enrollment_id": 2
+    }
+  },
+  {
+    "name": "checkout recusado (api.http)",
+    "status": 400,
+    "body": "Pagamento recusado"
+  },
+  {
+    "name": "checkout usuario existente",
+    "status": 200,
+    "body": {
+      "msg": "Sucesso",
+      "enrollment_id": 3
+    }
+  },
+  {
+    "name": "checkout sem senha",
+    "status": 200,
+    "body": {
+      "msg": "Sucesso",
+      "enrollment_id": 4
+    }
+  },
+  {
+    "name": "checkout curso inexistente",
+    "status": 404,
+    "body": "Curso não encontrado"
+  },
+  {
+    "name": "checkout incompleto",
+    "status": 400,
+    "body": "Bad Request"
+  },
+  {
+    "name": "checkout JSON malformado",
+    "status": 400,
+    "body": "Bad Request"
+  },
+  {
+    "name": "relatorio apos checkouts",
+    "status": 200,
+    "body": [
+      {
+        "course": "Clean Architecture",
+        "revenue": 1994,
+        "students": [
+          {
+            "student": "Leonan",
+            "paid": 997
+          },
+          {
+            "student": "Bia",
+            "paid": 997
+          }
+        ]
+      },
+      {
+        "course": "Docker",
+        "revenue": 994,
+        "students": [
+          {
+            "student": "Guilherme",
+            "paid": 497
+          },
+          {
+            "student": "Leonan",
+            "paid": 497
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "deletar usuario (api.http)",
+    "status": 200,
+    "body": "Usuário deletado, junto com suas matrículas e pagamentos."
+  },
+  {
+    "name": "relatorio apos deletar",
+    "status": 200,
+    "body": [
+      {
+        "course": "Clean Architecture",
+        "revenue": 997,
+        "students": [
+          {
+            "student": "Bia",
+            "paid": 997
+          }
+        ]
+      },
+      {
+        "course": "Docker",
+        "revenue": 497,
+        "students": [
+          {
+            "student": "Guilherme",
+            "paid": 497
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "rota inexistente",
+    "status": 404,
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/nao-existe</pre>\n</body>\n</html>\n"
+  },
+  {
+    "name": "checkout com nome numerico",
+    "status": 200,
+    "body": {
+      "msg": "Sucesso",
+      "enrollment_id": 5
+    }
+  },
+  {
+    "name": "checkout com curso em texto",
+    "status": 200,
+    "body": {
+      "msg": "Sucesso",
+      "enrollment_id": 6
+    }
+  },
+  {
+    "name": "checkout corpo vazio",
+    "status": 400,
+    "body": "Bad Request"
+  },
+  {
+    "name": "checkouts simultaneos",
+    "status": "200x20",
+    "body": null
+  },
+  {
+    "name": "deletar usuario inexistente",
+    "status": 404,
+    "body": "Usuário não encontrado"
+  },
+  {
+    "name": "deletar usuario com id em texto",
+    "status": 404,
+    "body": "Usuário não encontrado"
+  },
+  {
+    "name": "checkout com cartao numerico",
+    "status": 400,
+    "body": "Bad Request"
+  },
+  {
+    "name": "servidor continua no ar",
+    "status": 200,
+    "body": [
+      {
+        "course": "Clean Architecture",
+        "revenue": 997,
+        "students": [
+          {
+            "student": "Bia",
+            "paid": 997
+          }
+        ]
+      },
+      {
+        "course": "Docker",
+        "revenue": 11431,
+        "students": [
+          {
+            "student": "Guilherme",
+            "paid": 497
+          },
+          {
+            "student": "123",
+            "paid": 497
+          },
+          {
+            "student": "Caio",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          },
+          {
+            "student": "Rui",
+            "paid": 497
+          }
+        ]
+      }
+    ]
+  }
+]
